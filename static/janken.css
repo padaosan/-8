@@ -109,3 +109,7 @@
   main h2 {
     text-align: center;
   }
+
+  .win {
+    color: red;
+}

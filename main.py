@@ -31,25 +31,46 @@ def janken_play():
     hand = request.form.get("hand", None)
 
     # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+
+    omotenashi = request.form.get("omotenashi")
+
+    if omotenashi == "on":
+        if hand is None:
+            hand = "rock"
+
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+        else:
+            cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
+
+    result_color = "black"
+
     if hand == cpu:
         result_message = "あいこ"
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                result_color = "red"
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                result_color = "red"
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                result_color = "red"
+
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -60,7 +81,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           result_color=result_color)
 
 
 if __name__ == '__main__':
